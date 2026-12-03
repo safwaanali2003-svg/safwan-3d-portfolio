@@ -84,9 +84,14 @@ button {
 
 /* ── Layout Containers ── */
 .app {
-  overflow-x: hidden;
   position: relative;
   background-color: var(--black);
+}
+
+.tilt-card,
+.animated-section {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .container {
@@ -103,10 +108,10 @@ button {
 
 @media (max-width: 768px) {
   .section {
-    padding: 85px 0;
+    padding: 76px 0;
   }
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 }
 
@@ -766,31 +771,33 @@ button {
 
 @media (max-width: 900px) {
   .hero__content {
-    padding: 112px 20px 104px;
+    padding: 104px 16px 96px;
   }
 
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .hero__portrait-stage {
-    padding: 12px 0;
+    padding: 10px 0;
   }
 
   .hero__portrait-glow {
-    width: 290px;
-    height: 350px;
+    width: min(290px, 82vw);
+    height: min(350px, 95vw);
   }
 
   .hero__portrait-card {
-    width: 268px;
-    height: 340px;
+    width: min(268px, 74vw);
+    height: min(340px, 94vw);
   }
 
   .hero__details {
     text-align: center;
     align-items: center;
+    min-width: 0;
+    width: 100%;
   }
 
   .hero__tagline {
@@ -798,10 +805,49 @@ button {
   }
 
   .hero__intro {
-    margin: 0 auto 30px;
+    margin: 0 auto 28px;
   }
 
   .hero__buttons {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__inner {
+    padding: 0 16px;
+  }
+
+  .navbar__logo {
+    font-size: 20px;
+    letter-spacing: 2.5px;
+  }
+
+  .hero__badge {
+    padding: 7px 14px;
+    max-width: 100%;
+  }
+
+  .hero__badge-text {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .hero__name {
+    font-size: clamp(32px, 9.5vw, 44px);
+    letter-spacing: 1.5px;
+  }
+
+  .hero__buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero__buttons .btn {
+    width: 100%;
     justify-content: center;
   }
 }
@@ -1472,10 +1518,26 @@ button {
 @media (max-width: 900px) {
   .about__layout {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
   .about__bio-card {
-    padding: 30px;
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__bio-card {
+    padding: 24px 18px;
+  }
+  .about__pillar-card {
+    padding: 22px 18px;
+    gap: 14px;
+  }
+  .education__card {
+    padding: 24px 18px;
+  }
+  .service-card {
+    padding: 20px 18px 26px;
   }
 }
 
@@ -1649,7 +1711,7 @@ button {
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 32px;
 }
 
@@ -2131,7 +2193,7 @@ button {
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 22px;
 }
 
@@ -2831,10 +2893,61 @@ button {
 @media (max-width: 900px) {
   .contact__grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
   .contact__card {
-    padding: 30px 22px;
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 13px 20px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .skills__tabs {
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .skills__tab-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .skills__group-title {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .project-card__body {
+    padding: 22px 18px;
+  }
+
+  .project-card__browser-url {
+    max-width: calc(100% - 56px);
+  }
+
+  .contact__whatsapp-featured,
+  .contact__email-featured,
+  .contact__card {
+    padding: 22px 18px;
+  }
+
+  .contact__email-display {
+    padding: 12px 14px;
+  }
+
+  .contact__email-actions {
+    flex-direction: column;
+  }
+
+  .contact__email-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
