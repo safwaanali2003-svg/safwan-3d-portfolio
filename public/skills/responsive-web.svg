@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140B29"/>
+      <stop offset="100%" stop-color="#090616"/>
+    </linearGradient>
+    <linearGradient id="ui" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#398BFF"/>
+      <stop offset="100%" stop-color="#8655FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#bg)"/>
+  <circle cx="200" cy="125" r="95" fill="#398BFF" fill-opacity="0.1"/>
+  <!-- Desktop Browser Frame -->
+  <rect x="52" y="38" width="232" height="148" rx="12" fill="#120B26" stroke="#398BFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="66" y="64" width="204" height="46" rx="8" fill="url(#ui)" fill-opacity="0.25"/>
+  <rect x="66" y="122" width="62" height="48" rx="6" fill="#1C1238"/>
+  <rect x="137" y="122" width="62" height="48" rx="6" fill="#1C1238"/>
+  <rect x="208" y="122" width="62" height="48" rx="6" fill="#1C1238"/>
+  <!-- Mobile Screen Overlay -->
+  <rect x="248" y="72" width="96" height="144" rx="16" fill="#160E2E" stroke="#8655FF" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="282" y="82" width="28" height="4" rx="2" fill="#8655FF" fill-opacity="0.6"/>
+  <rect x="260" y="96" width="72" height="36" rx="6" fill="url(#ui)" fill-opacity="0.35"/>
+  <rect x="260" y="142" width="72" height="24" rx="5" fill="#211642"/>
+  <rect x="260" y="174" width="72" height="24" rx="5" fill="#211642"/>
+</svg>

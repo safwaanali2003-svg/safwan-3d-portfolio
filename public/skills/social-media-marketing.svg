@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140B29"/>
+      <stop offset="100%" stop-color="#090616"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#398BFF" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#8655FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#090616" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#bg)"/>
+  <rect width="400" height="250" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#8655FF" stroke-width="1">
+    <path d="M0 50h400M0 100h400M0 150h400M0 200h400M80 0v250M160 0v250M240 0v250M320 0v250"/>
+  </g>
+  <!-- Phone / Feed Card -->
+  <rect x="122" y="28" width="156" height="194" rx="18" fill="#120B26" stroke="#398BFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="136" y="46" width="128" height="72" rx="10" fill="#1D1238" stroke="#8655FF" stroke-opacity="0.35"/>
+  <circle cx="154" cy="64" r="9" fill="#398BFF"/>
+  <rect x="170" y="59" width="68" height="5" rx="2.5" fill="#F5F3FF" fill-opacity="0.85"/>
+  <rect x="170" y="69" width="44" height="4" rx="2" fill="#8655FF" fill-opacity="0.7"/>
+  <rect x="148" y="84" width="104" height="22" rx="6" fill="#398BFF" fill-opacity="0.2"/>
+  <!-- Engagement Pills -->
+  <rect x="136" y="132" width="58" height="26" rx="8" fill="#1B1235" stroke="#398BFF" stroke-opacity="0.4"/>
+  <circle cx="150" cy="145" r="5" fill="#FF4D8D"/>
+  <rect x="160" y="143" width="24" height="4" rx="2" fill="#F5F3FF" fill-opacity="0.8"/>
+  <rect x="206" y="132" width="58" height="26" rx="8" fill="#1B1235" stroke="#8655FF" stroke-opacity="0.4"/>
+  <circle cx="220" cy="145" r="5" fill="#00E5FF"/>
+  <rect x="230" y="143" width="24" height="4" rx="2" fill="#F5F3FF" fill-opacity="0.8"/>
+  <!-- Mini Bar Reach -->
+  <rect x="136" y="170" width="128" height="36" rx="8" fill="#181030"/>
+  <rect x="150" y="188" width="12" height="10" rx="2" fill="#8655FF"/>
+  <rect x="170" y="182" width="12" height="16" rx="2" fill="#398BFF"/>
+  <rect x="190" y="177" width="12" height="21" rx="2" fill="#00E5FF"/>
+  <rect x="210" y="184" width="12" height="14" rx="2" fill="#8655FF"/>
+  <rect x="230" y="175" width="12" height="23" rx="2" fill="#398BFF"/>
+  <!-- Floating Share Nodes -->
+  <circle cx="76" cy="92" r="18" fill="#160D2B" stroke="#398BFF" stroke-opacity="0.55"/>
+  <circle cx="76" cy="92" r="5" fill="#398BFF"/>
+  <circle cx="324" cy="154" r="18" fill="#160D2B" stroke="#8655FF" stroke-opacity="0.55"/>
+  <circle cx="324" cy="154" r="5" fill="#8655FF"/>
+  <path d="M94 96L122 104M278 144L306 150" stroke="#398BFF" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+</svg>

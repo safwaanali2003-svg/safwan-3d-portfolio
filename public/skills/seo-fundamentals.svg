@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140B29"/>
+      <stop offset="100%" stop-color="#090616"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#8655FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#bg)"/>
+  <circle cx="200" cy="125" r="90" fill="#398BFF" fill-opacity="0.1"/>
+  <!-- Search Bar -->
+  <rect x="64" y="42" width="272" height="42" rx="21" fill="#130B28" stroke="#398BFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="92" cy="63" r="9" stroke="#00E5FF" stroke-width="2"/>
+  <path d="M98.5 69.5L104 75" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+  <rect x="118" y="59" width="136" height="8" rx="4" fill="#F5F3FF" fill-opacity="0.85"/>
+  <!-- Ranked Results -->
+  <rect x="64" y="102" width="272" height="32" rx="10" fill="#181034" stroke="#8655FF" stroke-opacity="0.45"/>
+  <rect x="78" y="111" width="28" height="14" rx="7" fill="url(#accent)"/>
+  <rect x="116" y="114" width="144" height="7" rx="3.5" fill="#F5F3FF" fill-opacity="0.9"/>
+  <rect x="64" y="144" width="272" height="28" rx="9" fill="#130B28" stroke="#8655FF" stroke-opacity="0.22"/>
+  <rect x="78" y="155" width="128" height="6" rx="3" fill="#A5B4FC" fill-opacity="0.6"/>
+  <rect x="64" y="182" width="272" height="28" rx="9" fill="#130B28" stroke="#8655FF" stroke-opacity="0.16"/>
+  <rect x="78" y="193" width="108" height="6" rx="3" fill="#A5B4FC" fill-opacity="0.4"/>
+</svg>

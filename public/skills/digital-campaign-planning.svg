@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140B29"/>
+      <stop offset="100%" stop-color="#090616"/>
+    </linearGradient>
+    <linearGradient id="line" x1="60" y1="180" x2="340" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8655FF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#398BFF">
+    <path d="M0 50h400M0 100h400M0 150h400M0 200h400M80 0v250M160 0v250M240 0v250M320 0v250"/>
+  </g>
+  <!-- Dashboard Frame -->
+  <rect x="46" y="32" width="308" height="186" rx="16" fill="#120B26" stroke="#8655FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="68" cy="52" r="4" fill="#FF5F56"/>
+  <circle cx="82" cy="52" r="4" fill="#FFBD2E"/>
+  <circle cx="96" cy="52" r="4" fill="#27C93F"/>
+  <!-- Top Metric Cards -->
+  <rect x="64" y="68" width="84" height="36" rx="8" fill="#1A1134" stroke="#398BFF" stroke-opacity="0.35"/>
+  <rect x="74" y="77" width="36" height="4" rx="2" fill="#8655FF"/>
+  <rect x="74" y="87" width="52" height="6" rx="3" fill="#F5F3FF" fill-opacity="0.9"/>
+  <rect x="158" y="68" width="84" height="36" rx="8" fill="#1A1134" stroke="#398BFF" stroke-opacity="0.35"/>
+  <rect x="168" y="77" width="36" height="4" rx="2" fill="#398BFF"/>
+  <rect x="168" y="87" width="52" height="6" rx="3" fill="#F5F3FF" fill-opacity="0.9"/>
+  <rect x="252" y="68" width="84" height="36" rx="8" fill="#1A1134" stroke="#8655FF" stroke-opacity="0.35"/>
+  <rect x="262" y="77" width="36" height="4" rx="2" fill="#00E5FF"/>
+  <rect x="262" y="87" width="52" height="6" rx="3" fill="#F5F3FF" fill-opacity="0.9"/>
+  <!-- Growth Curve -->
+  <rect x="64" y="116" width="272" height="84" rx="10" fill="#0E081F" stroke="#8655FF" stroke-opacity="0.22"/>
+  <path d="M84 182 C120 176, 145 148, 185 154 C225 160, 260 128, 316 128" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="185" cy="154" r="5" fill="#8655FF" stroke="#F5F3FF" stroke-width="1.5"/>
+  <circle cx="316" cy="128" r="5.5" fill="#00E5FF" stroke="#F5F3FF" stroke-width="1.5"/>
+</svg>
