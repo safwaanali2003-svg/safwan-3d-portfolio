@@ -11,6 +11,7 @@ import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import Loader from './components/Loader'
 import GalaxyScene from './components/GalaxyScene'
+import { Analytics } from '@vercel/analytics/react'
 
 function App() {
   const [loading, setLoading] = useState(true)
@@ -45,27 +46,32 @@ function App() {
     return () => observer.disconnect()
   }, [loading, handleSectionChange])
 
-  if (loading) return <Loader />
-
   return (
-    <div ref={mainRef} className="app">
-      <div className="site-galaxy-bg" aria-hidden="true">
-        <GalaxyScene />
-        <div className="site-galaxy-bg__glow" />
-      </div>
-      <ScrollProgress />
-      <Navbar activeSection={activeSection} />
-      <main className="app__main">
-        <Hero />
-        <About />
-        <Education />
-        <Services />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      {loading ? (
+        <Loader />
+      ) : (
+        <div ref={mainRef} className="app">
+          <div className="site-galaxy-bg" aria-hidden="true">
+            <GalaxyScene />
+            <div className="site-galaxy-bg__glow" />
+          </div>
+          <ScrollProgress />
+          <Navbar activeSection={activeSection} />
+          <main className="app__main">
+            <Hero />
+            <About />
+            <Education />
+            <Services />
+            <Projects />
+            <Skills />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      )}
+      <Analytics />
+    </>
   )
 }
 
