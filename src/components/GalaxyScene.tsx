@@ -1,6 +1,6 @@
 import { useRef, useMemo, useState, useEffect, Component, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Stars, Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
+import { Stars, Float } from '@react-three/drei'
 import * as THREE from 'three'
 import type { Points, Mesh, Group } from 'three'
 
@@ -249,20 +249,20 @@ function Planet({ reducedMotion = false }: { reducedMotion?: boolean }) {
     >
       <group scale={0.52} position={[3.2, 1.35, -3.2]}>
         {/* Core Planet */}
-        <Sphere ref={planetRef} args={[2.2, 64, 64]}>
-          <MeshDistortMaterial
+        <mesh ref={planetRef}>
+          <sphereGeometry args={[2.2, 32, 32]} />
+          <meshStandardMaterial
             color="#160D2B"
             emissive="#8655FF"
-            emissiveIntensity={0.22}
-            roughness={0.5}
+            emissiveIntensity={0.26}
+            roughness={0.45}
             metalness={0.45}
-            distort={0.2}
-            speed={1.4}
           />
-        </Sphere>
+        </mesh>
 
         {/* Atmospheric Glow Shell */}
-        <Sphere args={[2.35, 48, 48]}>
+        <mesh>
+          <sphereGeometry args={[2.35, 24, 24]} />
           <meshBasicMaterial
             color="#398BFF"
             transparent
@@ -270,10 +270,11 @@ function Planet({ reducedMotion = false }: { reducedMotion?: boolean }) {
             blending={THREE.AdditiveBlending}
             side={THREE.BackSide}
           />
-        </Sphere>
+        </mesh>
 
         {/* Outer subtle violet corona */}
-        <Sphere args={[2.48, 32, 32]}>
+        <mesh>
+          <sphereGeometry args={[2.48, 20, 20]} />
           <meshBasicMaterial
             color="#8655FF"
             transparent
@@ -281,7 +282,7 @@ function Planet({ reducedMotion = false }: { reducedMotion?: boolean }) {
             blending={THREE.AdditiveBlending}
             side={THREE.BackSide}
           />
-        </Sphere>
+        </mesh>
 
         <OrbitalRings />
         <OrbitingMoon />
@@ -294,25 +295,40 @@ function Planet({ reducedMotion = false }: { reducedMotion?: boolean }) {
 function CameraRig({ isMobile }: { isMobile: boolean }) {
   const { camera } = useThree()
   const target = useRef({ x: 0, y: 0 })
+  const scrollProgressRef = useRef(0)
 
   useEffect(() => {
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    if (!isFinePointer) return
+    const updateScroll = () => {
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      )
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+    }
+    updateScroll()
+    window.addEventListener('scroll', updateScroll, { passive: true })
+    window.addEventListener('resize', updateScroll, { passive: true })
 
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const onMove = (e: PointerEvent) => {
       target.current.x = (e.clientX / window.innerWidth - 0.5) * 2
       target.current.y = (e.clientY / window.innerHeight - 0.5) * 2
     }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
+    if (isFinePointer) {
+      window.addEventListener('pointermove', onMove, { passive: true })
+    }
+
+    return () => {
+      window.removeEventListener('scroll', updateScroll)
+      window.removeEventListener('resize', updateScroll)
+      if (isFinePointer) {
+        window.removeEventListener('pointermove', onMove)
+      }
+    }
   }, [])
 
   useFrame(() => {
-    const maxScroll = Math.max(
-      document.documentElement.scrollHeight - window.innerHeight,
-      1
-    )
-    const scrollProgress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+    const scrollProgress = scrollProgressRef.current
     const scrollYOffset = -scrollProgress * 6.5
     const scrollZOffset = -scrollProgress * 2.4
 
@@ -346,12 +362,17 @@ export default function GalaxyScene() {
   const [isMobile, setIsMobile] = useState(false)
   const [hasWebGL, setHasWebGL] = useState(true)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [isTabHidden, setIsTabHidden] = useState(false)
 
   useEffect(() => {
     // Check mobile screen width
     const checkMobile = () => setIsMobile(window.innerWidth < 768)
     checkMobile()
-    window.addEventListener('resize', checkMobile)
+    window.addEventListener('resize', checkMobile, { passive: true })
+
+    // Pause WebGL loop when tab is hidden
+    const onVisibility = () => setIsTabHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
 
     // Check reduced motion
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -370,6 +391,7 @@ export default function GalaxyScene() {
 
     return () => {
       window.removeEventListener('resize', checkMobile)
+      document.removeEventListener('visibilitychange', onVisibility)
       motionQuery.removeEventListener('change', handleMotionChange)
     }
   }, [])
@@ -381,10 +403,11 @@ export default function GalaxyScene() {
   return (
     <WebGLErrorBoundary fallback={<GalaxyFallback />}>
       <Canvas
+        frameloop={isTabHidden ? 'never' : 'always'}
         camera={{ position: [0, 1, 8.5], fov: isMobile ? 55 : 48 }}
-        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+        dpr={1}
         gl={{
-          antialias: true,
+          antialias: false,
           alpha: true,
           powerPreference: 'high-performance',
         }}
@@ -394,20 +417,19 @@ export default function GalaxyScene() {
         <fog attach="fog" args={['#070610', 8, 30]} />
 
         {/* Cinematic Atmospheric Lighting */}
-        <ambientLight intensity={0.2} />
+        <ambientLight intensity={0.22} />
         <pointLight position={[6, 5, 5]} intensity={1.4} color="#398BFF" />
         <pointLight position={[-6, -4, 3]} intensity={0.8} color="#8655FF" />
-        <pointLight position={[0, -5, -4]} intensity={0.4} color="#00E5FF" />
 
         {/* Deep Starfield */}
         <Stars
           radius={55}
           depth={65}
-          count={isMobile ? 1200 : 2600}
+          count={isMobile ? 500 : 900}
           factor={4}
           saturation={0.3}
           fade
-          speed={prefersReducedMotion ? 0 : 0.4}
+          speed={prefersReducedMotion ? 0 : 0.35}
         />
 
         {/* Dynamic Camera Parallax */}
@@ -415,13 +437,13 @@ export default function GalaxyScene() {
 
         {/* Nebula Dust Clusters */}
         <NebulaParticles
-          count={prefersReducedMotion ? 250 : isMobile ? 450 : 900}
+          count={prefersReducedMotion ? 160 : isMobile ? 200 : 360}
           reducedMotion={prefersReducedMotion}
         />
 
         {/* Deep Nebula Mist */}
         <NebulaMist
-          count={prefersReducedMotion ? 40 : isMobile ? 60 : 110}
+          count={prefersReducedMotion ? 24 : isMobile ? 30 : 45}
           reducedMotion={prefersReducedMotion}
         />
 

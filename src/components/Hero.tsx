@@ -9,8 +9,8 @@ export default function Hero() {
   const stageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 60)
-    return () => clearTimeout(timer)
+    const frame = requestAnimationFrame(() => setVisible(true))
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -74,6 +74,8 @@ export default function Hero() {
                       className="hero__portrait-img"
                       onError={() => setImgError(true)}
                       loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                     />
                   )}
                 </div>
@@ -90,6 +92,7 @@ export default function Hero() {
                       alt=""
                       className="hero__portrait-img hero__portrait-img--back"
                       loading="eager"
+                      decoding="async"
                     />
                   )}
                 </div>

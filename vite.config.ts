@@ -8,12 +8,16 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three/')) return 'three-vendor'
-          if (id.includes('node_modules/@react-three/')) return 'r3f-vendor'
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+          const normalized = id.replace(/\\/g, '/')
+          if (normalized.includes('node_modules/three/')) return 'three-vendor'
+          if (normalized.includes('node_modules/@react-three/')) return 'r3f-vendor'
+          if (
+            normalized.includes('node_modules/react/') ||
+            normalized.includes('node_modules/react-dom/')
+          ) {
             return 'react-vendor'
           }
-          if (id.includes('node_modules/lucide-react/')) return 'icons-vendor'
+          if (normalized.includes('node_modules/lucide-react/')) return 'icons-vendor'
         },
       },
     },
