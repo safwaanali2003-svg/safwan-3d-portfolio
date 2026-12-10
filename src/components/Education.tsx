@@ -1,31 +1,26 @@
 import SectionHeading from './SectionHeading'
 import AnimatedSection from './AnimatedSection'
 import TiltCard from './TiltCard'
-import { BookOpen, GraduationCap, CheckCircle2, Clock, Building2 } from 'lucide-react'
+import { GraduationCap, CheckCircle2, Clock, Building2, Calendar } from 'lucide-react'
 
 interface Qualification {
   title: string
   status: string
+  year: string
   isCompleted: boolean
   detailLabel?: string
   detailText: string
-  icon: typeof BookOpen
+  icon: typeof GraduationCap
 }
 
 const QUALIFICATIONS: Qualification[] = [
   {
-    title: "Hifz-ul-Qur'an",
+    title: 'Bachelor of Commerce (B.Com)',
     status: 'Completed',
+    year: '2025',
     isCompleted: true,
-    detailText: "Memorisation of the Holy Qur'an.",
-    icon: BookOpen,
-  },
-  {
-    title: 'Saquafi Studies',
-    status: 'Currently Pursuing',
-    isCompleted: false,
     detailLabel: 'Institution',
-    detailText: 'Calicut Markaz.',
+    detailText: 'First Grade College',
     icon: GraduationCap,
   },
 ]
@@ -35,7 +30,7 @@ export default function Education() {
     <section id="education" className="section education">
       <div className="container">
         <SectionHeading
-          subtitle="Academic &amp; Spiritual Foundation"
+          subtitle="Academic Foundation"
           title="Education & Qualifications"
         />
 
@@ -72,16 +67,25 @@ export default function Education() {
 
                   <h3 className="education__title">{item.title}</h3>
 
-                  {item.detailLabel ? (
-                    <div className="education__institution">
-                      <Building2 size={15} className="education__institution-icon" />
+                  <div className="education__meta">
+                    {item.detailLabel ? (
+                      <div className="education__institution">
+                        <Building2 size={15} className="education__institution-icon" />
+                        <span>
+                          <strong>{item.detailLabel}:</strong> {item.detailText}
+                        </span>
+                      </div>
+                    ) : (
+                      <p className="education__desc">{item.detailText}</p>
+                    )}
+
+                    <div className="education__year">
+                      <Calendar size={15} className="education__institution-icon" />
                       <span>
-                        <strong>{item.detailLabel}:</strong> {item.detailText}
+                        <strong>Year:</strong> {item.year}
                       </span>
                     </div>
-                  ) : (
-                    <p className="education__desc">{item.detailText}</p>
-                  )}
+                  </div>
                 </TiltCard>
               </AnimatedSection>
             )

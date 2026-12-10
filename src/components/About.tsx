@@ -52,9 +52,9 @@ export default function About() {
               </p>
 
               <p className="about__text">
-                Alongside my professional interests, I have completed{' '}
-                <strong>Hifz-ul-Qur&#39;an</strong> and am currently pursuing{' '}
-                <strong>Saquafi studies</strong> at <strong>Calicut Markaz</strong>.
+                My work focuses on blending data-driven digital marketing, responsive website
+                development, and creative visual storytelling with modern web technologies to help
+                brands grow online.
               </p>
 
               <div className="about__principles">

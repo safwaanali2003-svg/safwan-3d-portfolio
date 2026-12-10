@@ -6,7 +6,7 @@ export default function Footer() {
           <span className="footer__accent">S</span>AFWAN ALI
         </p>
         <p className="footer__copy">
-          &copy; {new Date().getFullYear()} Safwan Ali. All rights reserved.
+          Turn your ideas into reality.
         </p>
       </div>
     </footer>

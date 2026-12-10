@@ -10,6 +10,7 @@ import {
   Target,
   FileText,
   Search,
+  Megaphone,
   Layout,
   Smartphone,
   Terminal,
@@ -17,7 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-type SkillCategory = 'Digital Marketing' | 'Web Development' | 'Creative Tools'
+type SkillCategory = 'Digital Marketing' | 'Web Development'
 
 interface SkillItem {
   name: string
@@ -31,32 +32,85 @@ interface SkillGroup {
   items: SkillItem[]
 }
 
+interface DigitalMarketingSubGroup {
+  title: string
+  subtitle: string
+  icon: LucideIcon
+  skills: string[]
+}
+
+const DIGITAL_MARKETING_GROUPS: DigitalMarketingSubGroup[] = [
+  {
+    title: 'Social Media Marketing (SMM)',
+    subtitle: 'Organic growth & community engagement',
+    icon: Share2,
+    skills: [
+      'Instagram Marketing',
+      'Facebook Marketing',
+      'Content Strategy',
+      'Social Media Management',
+    ],
+  },
+  {
+    title: 'Search Engine Optimization (SEO)',
+    subtitle: 'Organic visibility & search rankings',
+    icon: Search,
+    skills: [
+      'On-Page SEO',
+      'Off-Page SEO',
+      'Technical SEO',
+      'Keyword Research',
+    ],
+  },
+  {
+    title: 'Search Engine Marketing (SEM)',
+    subtitle: 'Paid search & intent-driven traffic',
+    icon: Target,
+    skills: [
+      'Google Ads',
+      'Search Campaigns',
+      'PPC Advertising',
+    ],
+  },
+  {
+    title: 'Meta Ads',
+    subtitle: 'Paid social & conversion campaigns',
+    icon: Megaphone,
+    skills: [
+      'Facebook Ads',
+      'Instagram Ads',
+      'Campaign Management',
+      'Audience Targeting',
+    ],
+  },
+  {
+    title: 'Content Marketing',
+    subtitle: 'Brand storytelling & creative production',
+    icon: FileText,
+    skills: [
+      'Content Planning',
+      'Copywriting',
+      'Content Creation',
+      'Canva',
+    ],
+  },
+  {
+    title: 'Creative Tools',
+    subtitle: 'Visual design & short-form video',
+    icon: Palette,
+    skills: [
+      'Canva',
+      'CapCut',
+      'VN',
+    ],
+  },
+]
+
 const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Digital Marketing',
     icon: TrendingUp,
-    items: [
-      {
-        name: 'Social Media Marketing',
-        description: 'Organic engagement, content calendars & promotion',
-        icon: Share2,
-      },
-      {
-        name: 'Digital Campaign Planning',
-        description: 'Audience targeting, creative angles & conversions',
-        icon: Target,
-      },
-      {
-        name: 'Content Strategy',
-        description: 'Audience-first messaging & brand storytelling',
-        icon: FileText,
-      },
-      {
-        name: 'SEO Fundamentals',
-        description: 'On-page structure, metadata & discoverability',
-        icon: Search,
-      },
-    ],
+    items: [],
   },
   {
     category: 'Web Development',
@@ -84,35 +138,6 @@ const SKILL_GROUPS: SkillGroup[] = [
       },
     ],
   },
-  {
-    category: 'Creative Tools',
-    icon: Palette,
-    items: [],
-  },
-]
-
-interface CreativeTool {
-  name: string
-  description: string
-  logo: string
-}
-
-const CREATIVE_TOOLS: CreativeTool[] = [
-  {
-    name: 'Canva',
-    description: 'Social media visuals, brand kits & marketing graphics',
-    logo: '/skills/tools/canva.png',
-  },
-  {
-    name: 'CapCut',
-    description: 'Short-form video editing, reels & motion captions',
-    logo: '/skills/tools/capcut.png',
-  },
-  {
-    name: 'VN Video Editor',
-    description: 'Multi-track video editing, transitions & color grading',
-    logo: '/skills/tools/vn-video-editor.png',
-  },
 ]
 
 export default function Skills() {
@@ -133,7 +158,7 @@ export default function Skills() {
 
         {/* Category Filters */}
         <div className="skills__tabs">
-          {(['All', 'Digital Marketing', 'Web Development', 'Creative Tools'] as const).map(
+          {(['All', 'Digital Marketing', 'Web Development'] as const).map(
             (tab) => {
               const matchedGroup = SKILL_GROUPS.find((g) => g.category === tab)
               const Icon = matchedGroup?.icon
@@ -166,30 +191,38 @@ export default function Skills() {
                   <div className="skills__group-line" aria-hidden="true" />
                 </div>
 
-                {group.category === 'Creative Tools' ? (
-                  <div className="skills__grid skills__grid--tools">
-                    {CREATIVE_TOOLS.map((tool, idx) => (
-                      <AnimatedSection
-                        key={tool.name}
-                        delay={idx * 80}
-                        className="skill-wrapper"
-                      >
-                        <TiltCard className="tool-card" maxTilt={8} scale={1.03}>
-                          <div className="tool-card__media">
-                            <div className="tool-card__logo">
-                              <img
-                                src={tool.logo}
-                                alt={`${tool.name} official logo`}
-                                className="tool-card__img"
-                                loading="lazy"
-                              />
+                {group.category === 'Digital Marketing' ? (
+                  <div className="skills__dm-grid">
+                    {DIGITAL_MARKETING_GROUPS.map((subGroup, idx) => {
+                      const SubIcon = subGroup.icon
+                      return (
+                        <AnimatedSection
+                          key={subGroup.title}
+                          delay={idx * 55}
+                          className="skill-wrapper"
+                        >
+                          <TiltCard className="skill-card skill-card--dm" maxTilt={5} scale={1.015}>
+                            <div className="skill-card__dm-header">
+                              <div className="skill-card__icon-box skill-card__icon-box--sm">
+                                <SubIcon size={18} className="skill-card__icon" />
+                              </div>
+                              <div className="skill-card__content">
+                                <h4 className="skill-card__name">{subGroup.title}</h4>
+                                <p className="skill-card__desc">{subGroup.subtitle}</p>
+                              </div>
                             </div>
-                          </div>
-                          <h4 className="tool-card__name">{tool.name}</h4>
-                          <p className="tool-card__desc">{tool.description}</p>
-                        </TiltCard>
-                      </AnimatedSection>
-                    ))}
+                            <ul className="skill-card__tags" aria-label={subGroup.title}>
+                              {subGroup.skills.map((skillName) => (
+                                <li key={skillName} className="skill-card__tag">
+                                  <span className="skill-card__tag-dot" aria-hidden="true" />
+                                  <span>{skillName}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </TiltCard>
+                        </AnimatedSection>
+                      )
+                    })}
                   </div>
                 ) : (
                   <div className="skills__grid">

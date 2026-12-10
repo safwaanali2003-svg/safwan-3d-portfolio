@@ -2,14 +2,9 @@ import SectionHeading from './SectionHeading'
 import AnimatedSection from './AnimatedSection'
 import TiltCard from './TiltCard'
 import {
-  Mail,
   Send,
-  Copy,
   Check,
   ExternalLink,
-  Sparkles,
-  Clock,
-  ShieldCheck,
   AlertCircle,
   Loader2,
 } from 'lucide-react'
@@ -20,7 +15,6 @@ const WHATSAPP_URL = 'https://wa.me/916366089574'
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgakrvan'
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [formData, setFormData] = useState({
@@ -29,12 +23,6 @@ export default function Contact() {
     subject: '',
     message: '',
   })
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText(OFFICIAL_EMAIL)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
-  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -95,19 +83,21 @@ export default function Contact() {
         <div className="contact__grid">
           {/* Direct Channels Column */}
           <AnimatedSection className="contact__channels-col">
-            <h3 className="contact__col-title">Have a Project in Mind?</h3>
-            <p className="contact__intro">
-              Let&#39;s discuss your ideas and find the right digital solution for your business.
-            </p>
+            <div className="contact__channels-header">
+              <h3 className="contact__col-title">Have a Project in Mind?</h3>
+              <p className="contact__intro">
+                Let&#39;s discuss your ideas and find the right digital solution for your business.
+              </p>
+            </div>
 
-            {/* Primary Featured WhatsApp CTA */}
+            {/* Primary Green WhatsApp Card */}
             <div className="contact__whatsapp-featured">
               <div className="contact__whatsapp-header">
                 <div className="contact__whatsapp-icon-box" aria-hidden="true">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
+                    width="22"
+                    height="22"
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     className="contact__whatsapp-icon"
@@ -121,6 +111,10 @@ export default function Contact() {
                 </div>
               </div>
 
+              <p className="contact__whatsapp-desc">
+                Prefer a quick conversation? Message directly on WhatsApp to discuss your project requirements.
+              </p>
+
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -130,8 +124,8 @@ export default function Contact() {
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
+                  width="19"
+                  height="19"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -139,82 +133,8 @@ export default function Contact() {
                   <path d="M12.03 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22c5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z" />
                 </svg>
                 <span>Chat on WhatsApp</span>
-                <ExternalLink size={16} />
+                <ExternalLink size={15} />
               </a>
-            </div>
-
-            {/* Featured Official Email Box */}
-            <div className="contact__email-featured">
-              <div className="contact__email-header">
-                <div className="contact__email-icon-box">
-                  <Mail size={22} className="contact__email-icon" />
-                </div>
-                <div>
-                  <span className="contact__email-badge">
-                    <ShieldCheck size={12} />
-                    Verified Official Contact
-                  </span>
-                  <h4 className="contact__email-label">Professional Email</h4>
-                </div>
-              </div>
-
-              <div className="contact__email-display">
-                <a
-                  href={`mailto:${OFFICIAL_EMAIL}`}
-                  className="contact__email-link"
-                  title="Click to compose an email"
-                >
-                  {OFFICIAL_EMAIL}
-                </a>
-              </div>
-
-              <div className="contact__email-actions">
-                <button
-                  type="button"
-                  className={`btn btn--small contact__email-btn ${copied ? 'contact__email-btn--copied' : ''}`}
-                  onClick={copyEmail}
-                  aria-label="Copy email address to clipboard"
-                >
-                  {copied ? <Check size={15} /> : <Copy size={15} />}
-                  <span>{copied ? 'Email Copied!' : 'Copy Email'}</span>
-                </button>
-
-                <a
-                  href={`mailto:${OFFICIAL_EMAIL}`}
-                  className="btn btn--outline btn--small contact__email-btn"
-                  aria-label="Open in default email app"
-                >
-                  <ExternalLink size={15} />
-                  <span>Open Mail App</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Availability & Turnaround Notes */}
-            <div className="contact__info-cards">
-              <div className="contact__info-card">
-                <div className="contact__info-icon">
-                  <Clock size={18} />
-                </div>
-                <div>
-                  <span className="contact__info-title">Prompt Turnaround</span>
-                  <p className="contact__info-desc">
-                    Inboxes are monitored regularly. Expect a response within 24 to 48 business hours.
-                  </p>
-                </div>
-              </div>
-
-              <div className="contact__info-card">
-                <div className="contact__info-icon">
-                  <Sparkles size={18} />
-                </div>
-                <div>
-                  <span className="contact__info-title">Project Collaboration</span>
-                  <p className="contact__info-desc">
-                    Open for web design, responsive frontend development, and digital marketing consulting.
-                  </p>
-                </div>
-              </div>
             </div>
           </AnimatedSection>
 
@@ -225,7 +145,13 @@ export default function Contact() {
                 <div>
                   <h3 className="contact__card-title">Send A Direct Message</h3>
                   <p className="contact__card-sub">
-                    Direct delivery to <strong>{OFFICIAL_EMAIL}</strong>
+                    Direct delivery to{' '}
+                    <a
+                      href={`mailto:${OFFICIAL_EMAIL}`}
+                      className="contact__inline-link"
+                    >
+                      {OFFICIAL_EMAIL}
+                    </a>
                   </p>
                 </div>
               </div>
